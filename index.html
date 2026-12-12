@@ -6,12 +6,12 @@
 <meta name="description" content="Huaiqian Ye at Beihang University. Open-source tools for coding agents and bilingual subtitles, plus experiments in computational geometry.">
 <meta name="theme-color" content="#faf9f5">
 <meta property="og:title" content="Huaiqian Ye — Selected work">
-<meta property="og:description" content="Software, subtitles, and a sculpture with two silhouettes.">
-<meta property="og:image" content="https://yhq777.github.io/proof-of-merge/out/cover.jpg">
+<meta property="og:description" content="A playable music box, a lake of fireflies, and open-source contributions.">
+<meta property="og:image" content="https://yhq777.github.io/brass-choir/media/cover.jpg">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=merge">
+<link rel="stylesheet" href="style.css?v=light">
 <title>Huaiqian Ye · yhq777</title>
-<script defer src="main.js?v=merge"></script>
+<script defer src="main.js?v=light"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true"><defs>
@@ -33,7 +33,7 @@
 <div class="intro-copy">
 <p class="meta identity"><i></i><span data-zh="北京航空航天大学 · 学生">Student at Beihang University</span></p>
 <h1 id="name">Huaiqian <em>Ye</em></h1>
-<p class="lede" data-zh="我做编程智能体和双语字幕工具。最近用代码做了一件雕塑，正面是 Git 分支，转过 90° 就成了对勾。">I build tools for coding agents and bilingual video editors. My latest experiment turns a Git branch into a check mark with a quarter turn.</p>
+<p class="lede" data-zh="我做编程智能体和双语字幕工具，也用代码做乐器和雕塑。试着转动这件蓝色雕塑，看看 Git 分支会变成什么。">I build tools for coding agents and bilingual video editors. I also make instruments and sculptures with code. Turn this one to see a Git branch become a check mark.</p>
 <div class="actions">
 <a class="primary" href="#projects"><span data-zh="看我的项目">Explore projects</span><svg class="icon"><use href="#down"/></svg></a>
 <a class="textlink" href="#contributions"><span data-zh="最近的贡献">Recent contributions</span><svg class="icon"><use href="#down"/></svg></a>
@@ -59,6 +59,26 @@
 </section>
 <section id="projects" class="section">
 <header class="section-heading"><h2 data-zh="精选项目">Selected work</h2><span class="meta" data-zh="可以直接试试">Interactive previews</span></header>
+<div class="exhibits">
+<a class="exhibit music" href="https://yhq777.github.io/brass-choir/?lang=en#instrument">
+<div class="art"><img src="https://yhq777.github.io/brass-choir/media/cover.jpg" width="1440" height="810" loading="lazy" alt=""></div>
+<div class="exhibit-copy">
+<span class="meta" data-zh="声音实验　/　01">SOUND STUDY　/　01</span>
+<h3 data-zh="星轨八音盒">Brass Choir</h3>
+<p data-zh="三颗宝石绕一圈，十六盏灯响四十八声。改一个音，听它怎样在三个八度间传递。">Three jewels pass sixteen lights. Change a note and hear it travel through three octaves in a single turn.</p>
+<span class="enter"><span data-zh="演奏，改谱，导出 MIDI">Play and edit the score</span> <svg class="icon"><use href="#out"/></svg></span>
+</div>
+</a>
+<a class="exhibit night" href="https://yhq777.github.io/underlight/">
+<div class="art"><img src="https://yhq777.github.io/underlight/evening.jpg" width="1080" height="1920" loading="lazy" alt=""></div>
+<div class="exhibit-copy">
+<span class="meta" data-zh="光影实验　/　02">LIGHT STUDY　/　02</span>
+<h3 data-zh="水里有话">Underlight</h3>
+<p data-zh="天上写着晚安，水里读成想你。拖动视角，看看 1,314 只萤火虫如何藏住第二句话。">One cloud of fireflies spells “good night” in the air and “I miss you” in the lake. Drag to see the trick.</p>
+<span class="enter"><span data-zh="给朋友写两句话">Write a message</span> <svg class="icon"><use href="#out"/></svg></span>
+</div>
+</a>
+</div>
 <div class="pair">
 <article>
 <div class="demo diff">
@@ -142,6 +162,10 @@
 </div>
 </article>
 <div class="pr-list">
+<a href="https://github.com/d3/d3-dsv/pull/116"><span class="pr-title">D3 · dsv</span><span class="summary" data-zh="避免 CSV 与 TSV 互转时丢掉重名的列，保留每一行原有的字段数。">Keep duplicate columns and uneven rows intact when converting CSV and TSV.</span><span class="pr-num">PR #116 <svg class="icon"><use href="#out"/></svg></span></a>
+<a href="https://github.com/fonttools/fonttools/pull/4528"><span class="pr-title">FontTools</span><span class="summary" data-zh="解析 SVG 轮廓时，跳过存放在定义区里的辅助图形。">Skip geometry in SVG definitions when drawing outlines.</span><span class="pr-num">PR #4528 <svg class="icon"><use href="#out"/></svg></span></a>
+<a href="https://github.com/glut23/webvtt-py/pull/268"><span class="pr-title">webvtt-py</span><span class="summary" data-zh="转换字幕时，按 CSS 选择器的优先级保留正确的文字颜色。">Preserve the winning text color when converting styled WebVTT cues to SRT.</span><span class="pr-num">PR #268 <svg class="icon"><use href="#out"/></svg></span></a>
+<a href="https://github.com/jghoman/pyducklake/pull/132"><span class="pr-title">pyducklake</span><span class="summary" data-zh="读取 DuckDB 嵌套字段时，正确保留名字里的逗号、空格和引号。">Read quoted DuckDB field names containing commas, spaces or escaped quotes.</span><span class="pr-num">PR #132 <svg class="icon"><use href="#out"/></svg></span></a>
 <a href="https://github.com/npm/cli/pull/10447"><span class="pr-title">npm CLI</span><span class="summary" data-zh="间接依赖使用别名时，也能按包的原名覆盖版本。">Apply version overrides by package name when a transitive dependency uses an alias.</span><span class="pr-num">PR #10447 <svg class="icon"><use href="#out"/></svg></span></a>
 <a href="https://github.com/stablyai/orca/pull/65625"><span class="pr-title">Orca</span><span class="summary" data-zh="本地还没有远程跟踪分支时，也能从 PR 创建工作区。">Open PR worktrees when the local remote-tracking ref is missing.</span><span class="pr-num">PR #65625 <svg class="icon"><use href="#out"/></svg></span></a>
 </div>

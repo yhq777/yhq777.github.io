@@ -41,6 +41,7 @@ function translate(){
   document.querySelector('.example').setAttribute('aria-label',text('Rotate Eclipse','旋转日月雕塑'));
   byId('lab').href='https://yhq777.github.io/proof-of-merge/lab/?lang='+text('en','zh');
   document.querySelectorAll('.notes').forEach(a=>a.href='one-pixel/?lang='+text('en','zh'));
+  document.querySelector('.music').href='https://yhq777.github.io/brass-choir/?lang='+text('en','zh')+'#instrument';
   updateGit();
   updateReview();
   updateAudit();
