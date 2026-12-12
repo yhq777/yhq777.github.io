@@ -26,6 +26,8 @@ function translate(){
   turn.setAttribute('aria-label',text('Rotate sculpture','旋转雕塑'));
   byId('puzzle').href = 'https://yhq777.github.io/proof-of-merge/lab/?puzzle=1&lang='+text('en','zh');
   document.querySelector('.example').setAttribute('aria-label',text('Rotate Eclipse','旋转日月雕塑'));
+  byId('lab').href='https://yhq777.github.io/proof-of-merge/lab/?lang='+text('en','zh');
+  document.querySelectorAll('.notes').forEach(a=>a.href='one-pixel/?lang='+text('en','zh'));
   updateDemos();
 }
 translate();
@@ -100,3 +102,13 @@ table.onpointermove = e => {
 };
 table.onlostpointercapture = () => {drag=null};
 paint(12);
+
+// The three actual side rows around the gap. The new block is at column 12.
+['011111110000000011111110','000000000001000000000000','000111110000000011111000'].forEach((pattern,y)=>{
+  const row=document.querySelectorAll('.mini div')[y];
+  for (const bit of pattern) {
+    const cell=document.createElement('i');
+    if (bit==='1') cell.className=y===1?'pixel':'filled';
+    row.append(cell);
+  }
+});

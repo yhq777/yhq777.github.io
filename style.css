@@ -104,3 +104,18 @@ html[lang=zh-CN] .meta{letter-spacing:.035em}
 }
 @media(max-width:440px){.wrap{width:89%}nav{gap:13px}.brand{gap:5px;font-size:17px}.mast{font-size:13px}#language{min-width:38px;font-size:12px;padding:3px 5px}h2{font-size:36px}#projects .section-heading .meta{display:none}.actions{gap:17px;font-size:13px}.primary{padding:12px 15px}.lede,html[lang=zh-CN] .lede{font-size:17px}.terminal{font-size:12.5px}.demo{padding:19px}.caption strong{font-size:16px}.nav-git .icon{display:none}figcaption{font-size:11px;flex-wrap:wrap}.pr-num{font-size:12px}.plate{font-size:9px}.section-heading .minor{font-size:10px}.section-heading{gap:8px}.textlink .icon{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.feature{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:7%;padding:49px 0 56px;border-top:1px solid #aaa9a2}
+.feature h2{margin:15px 0 17px}
+.feature p{font-size:17px;line-height:1.65;color:#53534f;max-width:50ch}
+.read{display:inline-block;margin-top:24px;font-size:15px;color:var(--blue)}
+.mini{background:#f0efe9;padding:16% 6%}
+.mini div{display:grid;grid-template-columns:repeat(24,1fr)}
+.mini i{aspect-ratio:1;margin:1px;background:#dfded8}
+.mini .filled{background:var(--text)}
+.mini .pixel{background:var(--blue);transition:transform .45s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.feature:hover .pixel{transform:translateX(calc(-700% - 14px))}}
+@media(max-width:720px){
+  .feature{display:block;padding:32px 0 38px}.feature p{font-size:16px}.feature h2{font-size:33px}.mini{margin-top:22px;padding:11% 5%}
+}
+@media(max-width:550px){nav .notes{display:none}}
