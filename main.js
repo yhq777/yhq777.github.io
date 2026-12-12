@@ -40,11 +40,11 @@ for(const button of [review, audit]) button.onclick = () => {
 };
 
 // The 25 camera views come from the same 3D mesh. Draw only when the user interacts.
-let atlas = null, ready = false, drag = null, tick = null;
+let atlas = null, ready = false, drag = null, tick = null, pending = null;
 function paint(value){
   const i = Math.max(0,Math.min(24,Math.round(value)));
   turn.value = String(i);
-  byId('angle').textContent = Math.round(i*90/24)+'°';
+  byId('angle').textContent = !ready && i !== 12 ? '…' : Math.round(i*90/24)+'°';
   turn.setAttribute('aria-valuetext',byId('angle').textContent);
   if (ready) piece.style.backgroundPosition = (i%5)*25+'% '+Math.floor(i/5)*25+'%';
 }
@@ -56,15 +56,22 @@ function loadFrames(){
     piece.style.backgroundImage = 'url("assets/turn.webp")';
     piece.style.backgroundSize = '500% 500%';
     paint(+turn.value);
+    if(pending !== null)animate(pending);
   };
   atlas.onerror = () => {
-    atlas = null;
+    atlas = null;pending = null;
     paint(12);
   };
   atlas.src = 'assets/turn.webp';
 }
 function animate(target){
-  loadFrames();
+  if(!ready){
+    pending = target;
+    byId('angle').textContent = '…';
+    loadFrames();
+    return;
+  }
+  pending = null;
   cancelAnimationFrame(tick);
   const base = +turn.value, start = performance.now();
   const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 670;
@@ -79,10 +86,10 @@ byId('front').onclick = () => animate(0);
 byId('side').onclick = () => animate(24);
 byId('turntable').parentElement.addEventListener('pointerenter',loadFrames,{once:true});
 turn.onfocus = loadFrames;
-turn.oninput = () => {cancelAnimationFrame(tick);loadFrames();paint(+turn.value)};
+turn.oninput = () => {pending=null;cancelAnimationFrame(tick);loadFrames();paint(+turn.value)};
 table.onpointerdown = e => {
   if(!e.isPrimary)return;
-  loadFrames();cancelAnimationFrame(tick);
+  pending=null;loadFrames();cancelAnimationFrame(tick);
   table.setPointerCapture(e.pointerId);
   drag = [e.clientX,+turn.value];
 };
