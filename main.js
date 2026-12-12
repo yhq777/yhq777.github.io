@@ -1,0 +1,93 @@
+'use strict';
+const byId = id => document.getElementById(id);
+const turn = byId('turn'), table = byId('turntable'), piece = byId('piece');
+const locale = byId('language'), audit = byId('audit'), review = byId('review');
+const params = new URLSearchParams(location.search);
+let chinese = params.has('lang') ? params.get('lang') === 'zh' : navigator.language.startsWith('zh');
+const labels = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.textContent]);
+const text = (en, zh) => chinese ? zh : en;
+function updateDemos(){
+  const checked = audit.getAttribute('aria-pressed') === 'true';
+  byId('audit-result').hidden = !checked;
+  audit.textContent = checked ? text('Show Git only', '只看 Git 状态') : text('Reveal hidden entries', '查看隐藏条目');
+  const revised = review.getAttribute('aria-pressed') === 'true';
+  review.textContent = revised ? text('Compare original', '对照旧字幕') : text('Show revision', '查看修改稿');
+  byId('translation').innerHTML = revised
+    ? '<mark>实验室测得</mark> Echo Air 续航<mark>最多</mark>延长 20%'
+    : 'EchoAir 续航提升了 20%。';
+}
+function translate(){
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+  for(const [el, en] of labels) el.textContent = chinese ? el.dataset.zh : en;
+  locale.hidden = false;
+  locale.textContent = text('中文','EN');
+  locale.setAttribute('aria-label',text('切换到简体中文','Switch to English'));
+  piece.setAttribute('aria-label',text('One sculpture, a Git branch or a check mark depending on the angle','同一件蓝色雕塑，正面是 Git 分支，侧面是一个对勾'));
+  turn.setAttribute('aria-label',text('Rotate sculpture','旋转雕塑'));
+  updateDemos();
+}
+translate();
+locale.onclick = () => {
+  chinese = !chinese;
+  translate();
+  const url = new URL(location.href);
+  url.searchParams.set('lang',chinese ? 'zh' : 'en');
+  history.replaceState(null,'',url);
+};
+for(const button of [review, audit]) button.onclick = () => {
+  button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+  updateDemos();
+};
+
+// The 25 camera views come from the same 3D mesh. Draw only when the user interacts.
+let atlas = null, ready = false, drag = null, tick = null;
+function paint(value){
+  const i = Math.max(0,Math.min(24,Math.round(value)));
+  turn.value = String(i);
+  byId('angle').textContent = Math.round(i*90/24)+'°';
+  turn.setAttribute('aria-valuetext',byId('angle').textContent);
+  if (ready) piece.style.backgroundPosition = (i%5)*25+'% '+Math.floor(i/5)*25+'%';
+}
+function loadFrames(){
+  if(atlas)return;
+  atlas = new Image();
+  atlas.onload = () => {
+    ready = true;
+    piece.style.backgroundImage = 'url("assets/turn.webp")';
+    piece.style.backgroundSize = '500% 500%';
+    paint(+turn.value);
+  };
+  atlas.onerror = () => {
+    atlas = null;
+    paint(12);
+  };
+  atlas.src = 'assets/turn.webp';
+}
+function animate(target){
+  loadFrames();
+  cancelAnimationFrame(tick);
+  const base = +turn.value, start = performance.now();
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 670;
+  function step(time){
+    const t = Math.min(1,Math.max(0,(time-start)/duration));
+    paint(base + (target-base)*t*t*(3-2*t));
+    if (t < 1) tick = requestAnimationFrame(step);
+  }
+  tick = requestAnimationFrame(step);
+}
+byId('front').onclick = () => animate(0);
+byId('side').onclick = () => animate(24);
+byId('turntable').parentElement.addEventListener('pointerenter',loadFrames,{once:true});
+turn.onfocus = loadFrames;
+turn.oninput = () => {cancelAnimationFrame(tick);loadFrames();paint(+turn.value)};
+table.onpointerdown = e => {
+  if(!e.isPrimary)return;
+  loadFrames();cancelAnimationFrame(tick);
+  table.setPointerCapture(e.pointerId);
+  drag = [e.clientX,+turn.value];
+};
+table.onpointermove = e => {
+  if(drag && table.hasPointerCapture(e.pointerId))paint(drag[1]+(e.clientX-drag[0])*40/table.clientWidth);
+};
+table.onlostpointercapture = () => {drag=null};
+paint(12);

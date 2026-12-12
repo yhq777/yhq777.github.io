@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Huaiqian Ye at Beihang University. Open-source tools for coding agents and bilingual subtitles, plus experiments in computational geometry.">
+<meta name="theme-color" content="#faf9f5">
+<meta property="og:title" content="Huaiqian Ye — Selected work">
+<meta property="og:description" content="Software, subtitles, and a sculpture with two silhouettes.">
+<meta property="og:image" content="https://yhq777.github.io/proof-of-merge/out/cover.jpg">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>Huaiqian Ye · yhq777</title>
+<script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></symbol>
+</defs></svg>
+<header class="wrap mast">
+<a class="brand" href="#top"><img width="30" height="30" src="assets/mark.svg" alt="">yhq777</a>
+<nav>
+<a href="#projects" data-zh="项目">Projects</a>
+<a href="#contributions" data-zh="开源贡献">Contributions</a>
+<button id="language" aria-label="切换到简体中文" hidden>中文</button>
+<a class="nav-git" href="https://github.com/yhq777">GitHub <svg class="icon"><use href="#out"/></svg></a>
+</nav>
+</header>
+<main class="wrap">
+<section class="intro" aria-labelledby="name">
+<div class="intro-copy">
+<p class="meta identity"><i></i><span data-zh="北京航空航天大学 · 学生">Student at Beihang University</span></p>
+<h1 id="name">Huaiqian <em>Ye</em></h1>
+<p class="lede" data-zh="我做编程智能体和双语字幕工具。最近用代码做了一件雕塑，正面是 Git 分支，转过 90° 就成了对勾。">I build tools for coding agents and bilingual video editors. My latest experiment turns a Git branch into a check mark with a quarter turn.</p>
+<div class="actions">
+<a class="primary" href="#projects"><span data-zh="看我的项目">Explore projects</span><svg class="icon"><use href="#down"/></svg></a>
+<a class="textlink" href="#contributions"><span data-zh="最近的贡献">Recent contributions</span><svg class="icon"><use href="#down"/></svg></a>
+</div>
+</div>
+<figure class="object">
+<div class="turntable" id="turntable">
+<span class="cross a"></span><span class="cross b"></span>
+<span class="cross c"></span><span class="cross d"></span>
+<span class="meta plate" data-zh="图 01 · 交互雕塑">FIG. 01 &nbsp; / &nbsp; SCULPTURE</span>
+<output class="meta" id="angle" for="turn">45°</output>
+<div id="piece" role="img" aria-label="A blue sculpture that looks like a Git branch at zero degrees and a check mark at ninety degrees"></div>
+<div class="shadow"></div>
+<div class="orbit" aria-hidden="true"></div>
+</div>
+<div class="turn-controls">
+<button type="button" id="front" data-zh="分支">Branch</button>
+<input id="turn" type="range" min="0" max="24" step="1" value="12" aria-label="Rotate sculpture">
+<button type="button" id="side" data-zh="对勾">Check</button>
+</div>
+<figcaption><a href="https://yhq777.github.io/proof-of-merge/">Proof of Merge <svg class="icon"><use href="#out"/></svg></a><span data-zh="拖动旋转 · 点标题查看切片">Drag to rotate · Open to slice</span></figcaption>
+</figure>
+</section>
+<section id="projects" class="section">
+<header class="section-heading"><h2 data-zh="精选项目">Selected work</h2><span class="meta" data-zh="可以直接试试">Interactive previews</span></header>
+<div class="pair">
+<article>
+<div class="demo diff">
+<div class="bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>~/demo</span><span class="tiny">git</span></div>
+<div class="terminal">
+<div><b>❯</b> git status --porcelain</div>
+<div class="dim" data-zh="（无输出）">(no output)</div>
+<div id="audit-result" aria-live="polite">
+<div><b>❯</b> python3 wtproof.py --paths</div>
+<div class="audit-lines"><span>??</span> notes.md<br><span>!!</span> .env</div>
+</div>
+</div>
+<button type="button" id="audit" aria-pressed="true" data-zh="只看 Git 状态">Show Git only</button>
+</div>
+<div class="project-title"><h3><a href="https://github.com/yhq777/wtproof">wtproof <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="开发工具">Developer tools</span></div>
+<p data-zh="Git 状态为空，磁盘上还可能留着未追踪的笔记。比较各个工作区里隐藏的文件、运行中的进程和未合入的提交，生成隐去路径的报告。">An empty Git status can hide local work. See hidden files, running processes and unmerged commits in each worktree. Share the report without revealing local paths.</p>
+<a class="minor" href="https://github.com/yhq777/wtproof/releases/latest"><span data-zh="下载单文件 CLI">Get the single-file CLI</span><svg class="icon"><use href="#out"/></svg></a>
+</article>
+<article>
+<div class="demo sub">
+<div class="bar"><span class="rec">SRT &nbsp; 003</span><span>00:00:08,400</span></div>
+<div class="caption">
+<span>In our lab, Echo Air lasted up to 20% longer.</span>
+<strong id="translation" lang="zh-CN" aria-live="polite"><mark>实验室测得</mark> Echo Air 续航<mark>最多</mark>延长 20%</strong>
+</div>
+<button type="button" id="review" aria-pressed="true" data-zh="对照旧字幕">Compare original</button>
+</div>
+<div class="project-title"><h3><a href="https://github.com/yhq777/jianying-subtitle-agent"><span data-zh="剪映中英字幕助手">Jianying Subtitles</span> <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="影音工具">Editing tools</span></div>
+<p data-zh="“最多提升 20%”和“提升 20%”差了两个字。给中英混说的访谈试排字幕，回听有歧义的片段，核对数字和否定词，再导出 SRT。">“Up to 20%” can become a promise when two words disappear. Preview bilingual captions, replay ambiguous lines and compare alternatives before exporting SRT.</p>
+<a class="minor" href="https://github.com/yhq777/jianying-subtitle-agent/releases/latest"><span data-zh="下载校对工具">Get the review kit</span><svg class="icon"><use href="#out"/></svg></a>
+</article>
+</div>
+</section>
+<section class="section" id="contributions">
+<header class="section-heading"><h2 data-zh="开源贡献">Contributions</h2><a class="meta minor" href="https://github.com/search?q=is%3Apr+author%3Ayhq777&amp;type=pullrequests"><span data-zh="全部 PR">All pull requests</span><svg class="icon"><use href="#out"/></svg></a></header>
+<div class="pr-list">
+<a href="https://github.com/pingdotgg/t3code/pull/54378"><span class="pr-title">T3 Code</span><span class="summary" data-zh="导入历史会话时，避免继续使用已清空的 Git 远程地址。">Stop session imports from using cleared Git remote URLs.</span><span class="pr-num">PR #54378 <svg class="icon"><use href="#out"/></svg></span></a>
+<a href="https://github.com/stablyai/orca/pull/65625"><span class="pr-title">Orca</span><span class="summary" data-zh="本地还没有远程跟踪分支时，也能从 PR 创建工作区。">Open PR worktrees when the local remote-tracking ref is missing.</span><span class="pr-num">PR #65625 <svg class="icon"><use href="#out"/></svg></span></a>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Huaiqian Ye &nbsp; / &nbsp; <a href="https://github.com/yhq777">@yhq777</a></span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+</body>
+</html>
