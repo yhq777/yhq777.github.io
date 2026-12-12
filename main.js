@@ -24,6 +24,8 @@ function translate(){
   locale.setAttribute('aria-label',text('切换到简体中文','Switch to English'));
   piece.setAttribute('aria-label',text('One sculpture, a Git branch or a check mark depending on the angle','同一件蓝色雕塑，正面是 Git 分支，侧面是一个对勾'));
   turn.setAttribute('aria-label',text('Rotate sculpture','旋转雕塑'));
+  byId('puzzle').href = 'https://yhq777.github.io/proof-of-merge/lab/?puzzle=1&lang='+text('en','zh');
+  document.querySelector('.example').setAttribute('aria-label',text('Rotate Eclipse','旋转日月雕塑'));
   updateDemos();
 }
 translate();
