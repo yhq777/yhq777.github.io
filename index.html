@@ -9,9 +9,9 @@
 <meta property="og:description" content="Software, subtitles, and a sculpture with two silhouettes.">
 <meta property="og:image" content="https://yhq777.github.io/proof-of-merge/out/cover.jpg">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=merge">
 <title>Huaiqian Ye · yhq777</title>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=merge"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true"><defs>
@@ -114,9 +114,35 @@
 </a>
 <section class="section" id="contributions">
 <header class="section-heading"><h2 data-zh="开源贡献">Contributions</h2><a class="meta minor" href="https://github.com/search?q=is%3Apr+author%3Ayhq777&amp;type=pullrequests"><span data-zh="全部 PR">All pull requests</span><svg class="icon"><use href="#out"/></svg></a></header>
+<article id="t3" class="merge-case">
+<div>
+<div class="meta"><span class="merged" data-zh="已合并">Merged</span> T3 Code　/　#54378</div>
+<h3 data-zh="一个空格，两个仓库">One space, two repositories</h3>
+<p data-zh="导入历史会话时，T3 Code 有时会把不同项目归到同一个旧仓库下。原因藏在 Git 配置里。空字符串会清空已有的远程地址列表，引号里的一个空格却会保留它。">T3 Code could group sessions from different projects under the same old repository. The clue was in Git’s config. An empty string clears the list of remote URLs. A space inside the quotes keeps it.</p>
+<p data-zh="我用 270 种配置对照 Git 的实际输出。修复后，解析器在这些例子中都选对了地址。">I compared the parser with Git on 270 configurations. The fix matched Git in all 270 cases.</p>
+<div class="links">
+<a class="minor" href="https://github.com/pingdotgg/t3code/pull/54378"><span data-zh="看合并的 PR">Merged PR</span><svg class="icon"><use href="#out"/></svg></a>
+<a class="minor" href="https://github.com/pingdotgg/t3code/pull/54378#issuecomment-7654730584"><span data-zh="维护者的实测截图">Maintainer’s screenshots</span><svg class="icon"><use href="#out"/></svg></a>
+</div>
+</div>
+<div class="config">
+<div class="bar"><span>.git/config</span><button type="button" id="space" aria-pressed="false" aria-controls="case-data">Insert a space</button></div>
+<div id="case-data" aria-live="polite" aria-atomic="true">
+<pre>[remote "origin"]
+  url = old.git
+  <mark id="config-line">url = ""</mark>
+  url = new.git</pre>
+<dl>
+<div><dt>Git 2.50.1</dt><dd id="git-url">new.git</dd></div>
+<div><dt data-zh="修复前">Before</dt><dd>old.git</dd></div>
+<div><dt data-zh="修复后">After</dt><dd id="t3-url">new.git</dd></div>
+</dl>
+<span class="case-note" id="remote-note">An empty value clears the list. Git takes the next URL.</span>
+</div>
+</div>
+</article>
 <div class="pr-list">
 <a href="https://github.com/npm/cli/pull/10447"><span class="pr-title">npm CLI</span><span class="summary" data-zh="间接依赖使用别名时，也能按包的原名覆盖版本。">Apply version overrides by package name when a transitive dependency uses an alias.</span><span class="pr-num">PR #10447 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/pingdotgg/t3code/pull/54378"><span class="pr-title">T3 Code</span><span class="summary" data-zh="导入历史会话时，避免继续使用已清空的 Git 远程地址。">Stop session imports from using cleared Git remote URLs.</span><span class="pr-num">PR #54378 <svg class="icon"><use href="#out"/></svg></span></a>
 <a href="https://github.com/stablyai/orca/pull/65625"><span class="pr-title">Orca</span><span class="summary" data-zh="本地还没有远程跟踪分支时，也能从 PR 创建工作区。">Open PR worktrees when the local remote-tracking ref is missing.</span><span class="pr-num">PR #65625 <svg class="icon"><use href="#out"/></svg></span></a>
 </div>
 </section>

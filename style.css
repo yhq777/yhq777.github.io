@@ -119,3 +119,20 @@ html[lang=zh-CN] .meta{letter-spacing:.035em}
   .feature{display:block;padding:32px 0 38px}.feature p{font-size:16px}.feature h2{font-size:33px}.mini{margin-top:22px;padding:11% 5%}
 }
 @media(max-width:550px){nav .notes{display:none}}
+
+.merge-case{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:0 0 44px;align-items:center}
+.merged{display:inline-block;color:#5537a1;background:#ebe5fb;padding:4px 10px;margin-right:8px;border-radius:15px;font-weight:600}
+.merge-case h3{font:400 clamp(30px,3.2vw,47px)/1.1 var(--face);letter-spacing:-.04em;margin:16px 0}
+html[lang=zh-CN] .merge-case h3{font:500 clamp(24px,2.4vw,36px)/1.35 'PingFang SC',sans-serif;letter-spacing:0}
+.merge-case .links{gap:12px 22px}
+.config{background:#ecece6;padding:clamp(18px,2.5vw,34px);border-radius:6px;min-width:0}
+.config .bar{justify-content:space-between;align-items:center;color:#50514e}
+#space{border:1px solid var(--blue);color:var(--blue);padding:8px 14px;border-radius:24px;font:500 14px/1.3 'Helvetica Neue',Arial,sans-serif}
+#space:hover{background:var(--blue);color:white}
+.config pre{font:clamp(15px,1.36vw,18px)/1.55 var(--mono);margin:14px 0 19px}
+.config dl{border-top:1px solid #c8c9c0;padding-top:15px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:0 0 11px}
+.config dt,.case-note{font-size:14px;color:#545452}
+.config dd{font:clamp(14px,1.21vw,17px)/1.4 var(--mono);margin:4px 0 0}
+.config #t3-url{color:var(--blue);font-weight:600}
+.case-note{display:block;line-height:1.5;min-height:3em}
+@media(max-width:760px){.merge-case{grid-template-columns:1fr;gap:24px;margin-bottom:30px}.case-note{font-size:13px}.config dt{font-size:13px}}

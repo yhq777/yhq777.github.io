@@ -2,14 +2,27 @@
 const byId = id => document.getElementById(id);
 const turn = byId('turn'), table = byId('turntable'), piece = byId('piece');
 const locale = byId('language'), audit = byId('audit'), review = byId('review');
+const space = byId('space');
 const params = new URLSearchParams(location.search);
 let chinese = params.has('lang') ? params.get('lang') === 'zh' : navigator.language.startsWith('zh');
 const labels = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.textContent]);
 const text = (en, zh) => chinese ? zh : en;
-function updateDemos(){
+function updateGit(){
+  // Recorded outcomes for the two configurations, checked against Git and the merged parser.
+  const spaced = space.getAttribute('aria-pressed') === 'true';
+  space.textContent = spaced ? text('Remove the space','去掉空格') : text('Insert a space','加一个空格');
+  byId('config-line').textContent = spaced ? 'url = " "' : 'url = ""';
+  byId('git-url').textContent = byId('t3-url').textContent = spaced ? 'old.git' : 'new.git';
+  byId('remote-note').textContent = spaced
+    ? text('One quoted space keeps the first URL in the list.','引号里的空格保留了地址列表，Git 仍取第一条。')
+    : text('An empty value clears the list. Git takes the next URL.','空字符串清空了地址列表，Git 采用下一条。');
+}
+function updateAudit(){
   const checked = audit.getAttribute('aria-pressed') === 'true';
   byId('audit-result').hidden = !checked;
   audit.textContent = checked ? text('Show Git only', '只看 Git 状态') : text('Reveal hidden entries', '查看隐藏条目');
+}
+function updateReview(){
   const revised = review.getAttribute('aria-pressed') === 'true';
   review.textContent = revised ? text('Compare original', '对照旧字幕') : text('Show revision', '查看修改稿');
   byId('translation').innerHTML = revised
@@ -28,7 +41,9 @@ function translate(){
   document.querySelector('.example').setAttribute('aria-label',text('Rotate Eclipse','旋转日月雕塑'));
   byId('lab').href='https://yhq777.github.io/proof-of-merge/lab/?lang='+text('en','zh');
   document.querySelectorAll('.notes').forEach(a=>a.href='one-pixel/?lang='+text('en','zh'));
-  updateDemos();
+  updateGit();
+  updateReview();
+  updateAudit();
 }
 translate();
 locale.onclick = () => {
@@ -38,9 +53,9 @@ locale.onclick = () => {
   url.searchParams.set('lang',chinese ? 'zh' : 'en');
   history.replaceState(null,'',url);
 };
-for(const button of [review, audit]) button.onclick = () => {
+for(const [button, update] of [[review,updateReview], [audit,updateAudit], [space,updateGit]]) button.onclick = () => {
   button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
-  updateDemos();
+  update();
 };
 
 // The 25 camera views come from the same 3D mesh. Draw only when the user interacts.
