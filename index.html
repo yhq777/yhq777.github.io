@@ -1,65 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Huaiqian Ye at Beihang University. Open-source tools for coding agents and bilingual subtitles, plus experiments in computational geometry.">
-<meta name="theme-color" content="#faf9f5">
-<meta property="og:title" content="Huaiqian Ye — Selected work">
-<meta property="og:description" content="A playable music box, a lake of fireflies, and open-source contributions.">
-<meta property="og:image" content="https://yhq777.github.io/brass-choir/media/cover.jpg">
+<title>Huaiqian Ye — Code, objects & motion</title>
+<meta name="description" content="A selection of interactive sculptures, films, developer tools and open source work by Huaiqian Ye at Beihang University.">
+<meta property="og:title" content="Huaiqian Ye — Code, objects & motion">
+<meta property="og:description" content="A selection of interactive sculptures, films, developer tools and open source work by Huaiqian Ye at Beihang University.">
+<meta property="og:image" content="https://yhq777.github.io/assets/folio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=light">
-<title>Huaiqian Ye · yhq777</title>
-<script defer src="main.js?v=light"></script>
+<script src="preferences.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="contributions/records.js"></script>
+<script defer src="fold.js"></script><script defer src="main.js"></script><script defer src="gallery.js"></script>
+<script defer src="shell.js"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true"><defs>
 <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
 <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></symbol>
 </defs></svg>
+
 <header class="wrap mast">
-<a class="brand" href="#top"><img width="30" height="30" src="assets/mark.svg" alt="">yhq777</a>
+<a class="brand" data-local href="./"><img width="34" height="34" src="assets/mark.svg" alt="">yhq777</a>
 <nav>
-<a href="#projects" data-zh="项目">Projects</a>
-<a class="notes" href="one-pixel/" data-zh="笔记">Notes</a>
-<a href="#contributions" data-zh="开源贡献">Contributions</a>
-<button id="language" aria-label="切换到简体中文" hidden>中文</button>
-<a class="nav-git" href="https://github.com/yhq777">GitHub <svg class="icon"><use href="#out"/></svg></a>
+<a href="#projects"><span data-zh="作品">Work</span></a>
+<a data-local href="contributions/" ><span data-zh="开源贡献">Open source</span></a>
+<a href="#film"><span data-zh="影像">Films</span></a>
 </nav>
+<div class="extra">
+<div class="styles" role="group" aria-label="Style / 视觉风格">
+<button data-mode="paper"><i></i><span data-zh="纸本">Folio</span></button>
+<button data-mode="cinema"><i></i><span data-zh="暗房">Cinema</span></button>
+<button data-mode="blueprint"><i></i><span data-zh="蓝图">Plan</span></button>
+</div>
+<button id="language">中文</button>
+<a class="nav-git" href="https://github.com/yhq777">GitHub ↗</a>
+</div>
 </header>
 <main class="wrap">
-<section class="intro" aria-labelledby="name">
+<section class="intro">
 <div class="intro-copy">
-<p class="meta identity"><i></i><span data-zh="北京航空航天大学 · 学生">Student at Beihang University</span></p>
-<h1 id="name">Huaiqian <em>Ye</em></h1>
-<p class="lede" data-zh="我做编程智能体和双语字幕工具，也用代码做乐器和雕塑。试着转动这件蓝色雕塑，看看 Git 分支会变成什么。">I build tools for coding agents and bilingual video editors. I also make instruments and sculptures with code. Turn this one to see a Git branch become a check mark.</p>
+<p class="meta identity"><i></i><span data-zh="北京航空航天大学　/　学生">Beihang University · Beijing</span></p>
+<h1>Huaiqian<br><em>Ye</em><b>.</b></h1>
+<p class="lede"><span data-zh="我做编程智能体和字幕工具。有时也把代码做成一件乐器、一座雕塑，或一段动画。">I build tools for people who code and cut films. Sometimes the code becomes an instrument, a sculpture, or a film of its own.</span></p>
 <div class="actions">
-<a class="primary" href="#projects"><span data-zh="看我的项目">Explore projects</span><svg class="icon"><use href="#down"/></svg></a>
-<a class="textlink" href="#contributions"><span data-zh="最近的贡献">Recent contributions</span><svg class="icon"><use href="#down"/></svg></a>
+<a class="primary" href="#projects"><span data-zh="看作品">Selected work</span><span>↓</span></a>
+<a class="textlink" data-local href="contributions/"><span data-zh="开源贡献">Open source</span> ↗</a>
 </div>
 </div>
-<figure class="object">
-<div class="turntable" id="turntable">
-<span class="cross a"></span><span class="cross b"></span>
-<span class="cross c"></span><span class="cross d"></span>
-<span class="meta plate" data-zh="图 01 · 交互雕塑">FIG. 01 &nbsp; / &nbsp; SCULPTURE</span>
-<output class="meta" id="angle" for="turn">45°</output>
-<div id="piece" role="img" aria-label="A blue sculpture that looks like a Git branch at zero degrees and a check mark at ninety degrees"></div>
-<div class="shadow"></div>
-<div class="orbit" aria-hidden="true"></div>
+<figure class="hero">
+<div class="paper-stage">
+<canvas id="fold" tabindex="0" role="img" aria-label="Trefoil · 拖动或按方向键旋转，按 Home 复位 / Drag or use arrow keys to rotate, Home to reset" width="900" height="900"></canvas>
 </div>
-<div class="turn-controls">
-<button type="button" id="front" data-zh="分支">Branch</button>
-<input id="turn" type="range" min="0" max="24" step="1" value="12" aria-label="Rotate sculpture">
-<button type="button" id="side" data-zh="对勾">Check</button>
-</div>
-<figcaption><a href="https://yhq777.github.io/proof-of-merge/">Proof of Merge <svg class="icon"><use href="#out"/></svg></a><span data-zh="拖动旋转 · 点标题查看切片">Drag to rotate · Open to slice</span></figcaption>
+<figcaption><span><b>01</b>　<span data-zh="三叶结">Trefoil</span></span><button id="spin"><span data-zh="转个角度 ↻">Turn the pages ↻</span></button></figcaption>
 </figure>
 </section>
 <section id="projects" class="section">
-<header class="section-heading"><h2 data-zh="精选项目">Selected work</h2><span class="meta" data-zh="可以直接试试">Interactive previews</span></header>
-<div class="exhibits">
+<header class="section-heading"><h2><span data-zh="个人作品">Selected work</span></h2><span class="meta">01　—　05</span></header><div class="exhibits">
 <a class="exhibit music" href="https://yhq777.github.io/brass-choir/?lang=en#instrument">
 <div class="art"><img src="https://yhq777.github.io/brass-choir/media/cover.jpg" width="1440" height="810" loading="lazy" alt=""></div>
 <div class="exhibit-copy">
@@ -79,6 +78,50 @@
 </div>
 </a>
 </div>
+<div class="solid"><figure class="object">
+<div class="turntable" id="turntable">
+<span class="cross a"></span><span class="cross b"></span>
+<span class="cross c"></span><span class="cross d"></span>
+<span class="meta plate" data-zh="图 01 · 交互雕塑">FIG. 01 &nbsp; / &nbsp; SCULPTURE</span>
+<output class="meta" id="angle" for="turn">45°</output>
+<div id="piece" role="img" aria-label="A blue sculpture that looks like a Git branch at zero degrees and a check mark at ninety degrees"></div>
+<div class="shadow"></div>
+<div class="orbit" aria-hidden="true"></div>
+</div>
+<div class="turn-controls">
+<button type="button" id="front" data-zh="分支">Branch</button>
+<input id="turn" type="range" min="0" max="24" step="1" value="12" aria-label="Rotate sculpture">
+<button type="button" id="side" data-zh="对勾">Check</button>
+</div>
+<figcaption><a href="https://yhq777.github.io/proof-of-merge/">Proof of Merge <svg class="icon"><use href="#out"/></svg></a><span data-zh="拖动旋转 · 点标题查看切片">Drag to rotate · Open to slice</span></figcaption>
+</figure>
+<div class="solid-copy"><span class="meta"><span data-zh="03　/　双面雕塑">03　/　Sculpture</span></span>
+<h3><span data-zh="换个角度">A second point of view</span></h3>
+<p><span data-zh="把同一组蓝色方块转过 90°，分支就成了对勾。先拖动雕塑，再去工作台画一对自己的图案。">A fork in a branch becomes a check mark. Turn the same set of cubes through 90° and see the two drawings meet.</span></p>
+<a class="minor" href="https://yhq777.github.io/proof-of-merge/lab/"><span data-zh="进入造型工作台 ↗">Open Shape Lab ↗</span></a>
+</div></div>
+<article class="experiment">
+<a class="example" href="https://yhq777.github.io/proof-of-merge/?model=eclipse" aria-label="Rotate Eclipse"><img src="https://yhq777.github.io/proof-of-merge/shape-lab/examples/eclipse/proof.png" width="1600" height="940" loading="lazy" alt="Eclipse, an orange mesh with a crescent moon and a ringed sun as silhouettes"></a>
+<div>
+<span class="meta" data-zh="图 02 · 计算几何">FIG. 02 &nbsp; / &nbsp; Geometry</span>
+<h3><a href="https://yhq777.github.io/proof-of-merge/?model=eclipse">Eclipse <svg class="icon"><use href="#out"/></svg></a></h3>
+<p data-zh="同一件雕塑，正面看是月牙，侧面看是太阳。在像素版里擦掉太阳的一行，月牙也断了。只补一格，能把它们接起来吗？">Can one object cast both a crescent and a sun? At every height where one drawing has ink, the other needs ink too. In the pixel puzzle, a missing row in the sun splits the moon. Can you reconnect it with a single pixel?</p>
+<div class="links"><a class="minor" href="https://yhq777.github.io/proof-of-merge/?model=eclipse"><span data-zh="旋转模型">Turn the model</span><svg class="icon"><use href="#out"/></svg></a>
+<a class="minor" id="puzzle" href="https://yhq777.github.io/proof-of-merge/lab/?puzzle=1"><span data-zh="补一格挑战">Fix the moon</span><svg class="icon"><use href="#out"/></svg></a>
+<a class="minor" id="lab" href="https://yhq777.github.io/proof-of-merge/lab/"><span data-zh="画图做 GIF">Make a GIF</span><svg class="icon"><use href="#out"/></svg></a></div>
+</div>
+</article>
+
+<a data-local class="notes feature" href="one-pixel/">
+<div>
+  <span class="meta" data-zh="实验笔记 01　/　短片与交互图解">Field notes 01　/　Film &amp; experiment</span>
+  <h2 data-zh="补上一格，碎成三块">One pixel, three pieces</h2>
+  <p data-zh="两种修补方案都用了 1,549 个方块，正面的月牙看起来完全一样。为什么只有一种能连成一体？">Two repairs use exactly 1,549 blocks and cast the same crescent. Why does only one hold together?</p>
+  <span class="read" data-zh="看短片，试试 24 个位置 →">Watch the film and try all 24 positions →</span>
+</div>
+<div class="mini" aria-hidden="true"><div></div><div></div><div></div></div>
+</a>
+
 <div class="pair">
 <article>
 <div class="demo diff">
@@ -93,7 +136,7 @@
 </div>
 <button type="button" id="audit" aria-pressed="true" data-zh="只看 Git 状态">Show Git only</button>
 </div>
-<div class="project-title"><h3><a href="https://github.com/yhq777/wtproof">wtproof <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="开发工具">Developer tools</span></div>
+<div class="project-title"><h3><a href="https://github.com/yhq777/wtproof">wtproof <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="04　/　开发工具">04　/　Developer tools</span></div>
 <p data-zh="Git 状态为空，磁盘上还可能留着笔记，甚至有改过的已追踪文件。用这个单文件工具检查各个工作区，生成隐去路径的报告。">An empty Git status can hide notes and even edits to tracked files. Check each worktree and share a report without revealing local paths.</p>
 <a class="minor" href="https://github.com/yhq777/wtproof/releases/latest"><span data-zh="下载单文件 CLI">Get the single-file CLI</span><svg class="icon"><use href="#out"/></svg></a>
 </article>
@@ -106,34 +149,17 @@
 </div>
 <button type="button" id="review" aria-pressed="true" data-zh="对照旧字幕">Compare original</button>
 </div>
-<div class="project-title"><h3><a href="https://github.com/yhq777/jianying-subtitle-agent"><span data-zh="剪映中英字幕助手">Jianying Subtitles</span> <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="影音工具">Editing tools</span></div>
+<div class="project-title"><h3><a href="https://github.com/yhq777/jianying-subtitle-agent"><span data-zh="剪映中英字幕助手">Jianying Subtitles</span> <svg class="icon"><use href="#out"/></svg></a></h3><span class="meta" data-zh="05　/　影音工具">05　/　Editing tools</span></div>
 <p data-zh="“最多提升 20%”和“提升 20%”差了两个字。给中英混说的访谈试排字幕，回听有歧义的片段，核对数字和否定词，再导出 SRT。">“Up to 20%” can become a promise when two words disappear. Preview bilingual captions, replay ambiguous lines and compare alternatives before exporting SRT.</p>
 <a class="minor" href="https://github.com/yhq777/jianying-subtitle-agent/releases/latest"><span data-zh="下载校对工具">Get the review kit</span><svg class="icon"><use href="#out"/></svg></a>
 </article>
 </div>
-<article class="experiment">
-<a class="example" href="https://yhq777.github.io/proof-of-merge/?model=eclipse" aria-label="Rotate Eclipse"><img src="https://yhq777.github.io/proof-of-merge/shape-lab/examples/eclipse/proof.png" width="1600" height="940" loading="lazy" alt="Eclipse, an orange mesh with a crescent moon and a ringed sun as silhouettes"></a>
-<div>
-<span class="meta" data-zh="图 02 · 计算几何">FIG. 02 &nbsp; / &nbsp; Geometry</span>
-<h3><a href="https://yhq777.github.io/proof-of-merge/?model=eclipse">Eclipse <svg class="icon"><use href="#out"/></svg></a></h3>
-<p data-zh="同一件雕塑，正面看是月牙，侧面看是太阳。在像素版里擦掉太阳的一行，月牙也断了。只补一格，能把它们接起来吗？">Can one object cast both a crescent and a sun? At every height where one drawing has ink, the other needs ink too. In the pixel puzzle, a missing row in the sun splits the moon. Can you reconnect it with a single pixel?</p>
-<div class="links"><a class="minor" href="https://yhq777.github.io/proof-of-merge/?model=eclipse"><span data-zh="旋转模型">Turn the model</span><svg class="icon"><use href="#out"/></svg></a>
-<a class="minor" id="puzzle" href="https://yhq777.github.io/proof-of-merge/lab/?puzzle=1"><span data-zh="补一格挑战">Fix the moon</span><svg class="icon"><use href="#out"/></svg></a>
-<a class="minor" id="lab" href="https://yhq777.github.io/proof-of-merge/lab/"><span data-zh="画图做 GIF">Make a GIF</span><svg class="icon"><use href="#out"/></svg></a></div>
-</div>
-</article>
-</section>
-<a class="notes feature" href="one-pixel/">
-<div>
-  <span class="meta" data-zh="实验笔记 01　/　短片与交互图解">Field notes 01　/　Film &amp; experiment</span>
-  <h2 data-zh="补上一格，碎成三块">One pixel, three pieces</h2>
-  <p data-zh="两种修补方案都用了 1,549 个方块，正面的月牙看起来完全一样。为什么只有一种能连成一体？">Two repairs use exactly 1,549 blocks and cast the same crescent. Why does only one hold together?</p>
-  <span class="read" data-zh="看短片，试试 24 个位置 →">Watch the film and try all 24 positions →</span>
-</div>
-<div class="mini" aria-hidden="true"><div></div><div></div><div></div></div>
-</a>
-<section class="section" id="contributions">
-<header class="section-heading"><h2 data-zh="开源贡献">Contributions</h2><a class="meta minor" href="https://github.com/search?q=is%3Apr+author%3Ayhq777&amp;type=pullrequests"><span data-zh="全部 PR">All pull requests</span><svg class="icon"><use href="#out"/></svg></a></header>
+
+</section><section class="section" id="contributions">
+<header class="section-heading"><h2><a data-local href="contributions/"><span data-zh="开源贡献">Open source</span></a></h2>
+<a data-local class="minor" href="contributions/"><span data-zh="展开全部贡献 ↗">See every contribution ↗</span></a></header>
+<div id="overview"></div>
+<div class="records" id="latest"></div>
 <article id="t3" class="merge-case">
 <div>
 <div class="meta"><span class="merged" data-zh="已合并">Merged</span> T3 Code　/　#54378</div>
@@ -142,7 +168,7 @@
 <p data-zh="我用 270 种配置对照 Git 的实际输出。修复后，解析器在这些例子中都选对了地址。">I compared the parser with Git on 270 configurations. The fix matched Git in all 270 cases.</p>
 <div class="links">
 <a class="minor" href="https://github.com/pingdotgg/t3code/pull/54378"><span data-zh="看合并的 PR">Merged PR</span><svg class="icon"><use href="#out"/></svg></a>
-<a class="minor" href="https://github.com/pingdotgg/t3code/pull/54378#issuecomment-7654730584"><span data-zh="维护者的实测截图">Maintainer’s screenshots</span><svg class="icon"><use href="#out"/></svg></a>
+<a class="minor" href="https://github.com/pingdotgg/t3code/pull/54378#issuecomment-7654730584"><span data-zh="项目成员的实测截图">Project member’s screenshots</span><svg class="icon"><use href="#out"/></svg></a>
 </div>
 </div>
 <div class="config">
@@ -161,16 +187,13 @@
 </div>
 </div>
 </article>
-<div class="pr-list">
-<a href="https://github.com/d3/d3-dsv/pull/116"><span class="pr-title">D3 · dsv</span><span class="summary" data-zh="避免 CSV 与 TSV 互转时丢掉重名的列，保留每一行原有的字段数。">Keep duplicate columns and uneven rows intact when converting CSV and TSV.</span><span class="pr-num">PR #116 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/fonttools/fonttools/pull/4528"><span class="pr-title">FontTools</span><span class="summary" data-zh="解析 SVG 轮廓时，跳过存放在定义区里的辅助图形。">Skip geometry in SVG definitions when drawing outlines.</span><span class="pr-num">PR #4528 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/glut23/webvtt-py/pull/268"><span class="pr-title">webvtt-py</span><span class="summary" data-zh="转换字幕时，按 CSS 选择器的优先级保留正确的文字颜色。">Preserve the winning text color when converting styled WebVTT cues to SRT.</span><span class="pr-num">PR #268 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/jghoman/pyducklake/pull/132"><span class="pr-title">pyducklake</span><span class="summary" data-zh="读取 DuckDB 嵌套字段时，正确保留名字里的逗号、空格和引号。">Read quoted DuckDB field names containing commas, spaces or escaped quotes.</span><span class="pr-num">PR #132 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/npm/cli/pull/10447"><span class="pr-title">npm CLI</span><span class="summary" data-zh="间接依赖使用别名时，也能按包的原名覆盖版本。">Apply version overrides by package name when a transitive dependency uses an alias.</span><span class="pr-num">PR #10447 <svg class="icon"><use href="#out"/></svg></span></a>
-<a href="https://github.com/stablyai/orca/pull/65625"><span class="pr-title">Orca</span><span class="summary" data-zh="本地还没有远程跟踪分支时，也能从 PR 创建工作区。">Open PR worktrees when the local remote-tracking ref is missing.</span><span class="pr-num">PR #65625 <svg class="icon"><use href="#out"/></svg></span></a>
-</div>
-</section>
-</main>
-<footer class="wrap"><span>Huaiqian Ye &nbsp; / &nbsp; <a href="https://github.com/yhq777">@yhq777</a></span><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
-</body>
-</html>
+
+</section><section class="section" id="film">
+<header class="section-heading"><h2><span data-zh="影像">Short films</span></h2><span class="meta">FILM INDEX　/　03</span></header><div class="films"><article><button class="show" data-video="https://yhq777.github.io/brass-choir/media/brass-choir.mp4"><img loading="lazy" src="https://yhq777.github.io/brass-choir/media/cover.jpg" alt=""><span class="play">▶</span><span class="clock">00:16</span></button>
+<h3><button class="showname"><span data-zh="星轨八音盒">Brass Choir</span></button></h3>
+<a class="minor" href="https://yhq777.github.io/brass-choir/"><span data-zh="看原项目 ↗">Visit project ↗</span></a></article><article><button class="show" data-video="one-pixel/one-pixel.mp4"><img loading="lazy" src="one-pixel/poster.jpg" alt=""><span class="play">▶</span><span class="clock">00:18</span></button>
+<h3><button class="showname"><span data-zh="补上一格，碎成三块">One pixel, three pieces</span></button></h3>
+<a class="minor" href="one-pixel/"><span data-zh="看原项目 ↗">Visit project ↗</span></a></article><article><button class="show" data-video="https://yhq777.github.io/proof-of-merge/out/proof-of-merge.mp4"><img loading="lazy" src="https://yhq777.github.io/proof-of-merge/out/cover.jpg" alt=""><span class="play">▶</span><span class="clock">00:08</span></button>
+<h3><button class="showname"><span data-zh="双面雕塑">Proof of Merge</span></button></h3>
+<a class="minor" href="https://yhq777.github.io/proof-of-merge/"><span data-zh="看原项目 ↗">Visit project ↗</span></a></article></div><dialog id="player"><div><h3 id="playing"></h3><button id="close"><span data-zh="关闭 ×">Close ×</span></button></div><video controls playsinline preload="none"></video></dialog>
+</section></main><footer class="wrap"><a href="https://github.com/yhq777">© Huaiqian Ye　/　GitHub ↗</a><a href="#top"><span data-zh="回到顶部 ↑">Back to top ↑</span></a></footer></body></html>

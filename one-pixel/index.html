@@ -10,10 +10,12 @@
 <meta property="og:description" content="24 ways to restore a shadow. Only 10 hold the sculpture together. Try every position.">
 <meta property="og:image" content="https://yhq777.github.io/one-pixel/poster.jpg">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<script src="../preferences.js"></script>
 <link rel="stylesheet" href="style.css">
 <script defer src="main.js"></script>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <nav>
   <a id="home" href="../"><img src="../assets/mark.svg" width="28" height="28" alt="">yhq777</a>
   <a href="https://github.com/yhq777/proof-of-merge/tree/main/lab" data-zh="实验源码 ↗">Source ↗</a>
@@ -28,13 +30,14 @@
       <p class="by">Huaiqian Ye　·　2026.12</p>
       <a class="jump" href="#try" data-zh="亲手挪动这一格 ↓">Move the pixel ↓</a>
     </div>
-    <figure>
+    <figure class="screen">
       <video width="864" height="1080" preload="none" controls playsinline poster="poster.jpg" aria-label="Silent film showing the two repairs" src="one-pixel.mp4"></video>
       <figcaption><span data-zh="无声短片 · 文中有完整图解">Silent film · Illustrated below</span><a href="one-pixel.mp4" download data-zh="下载短片 ↓">MP4 ↓</a></figcaption>
     </figure>
   </header>
   <article>
     <section id="try">
+      <div class="number">01 / 03</div>
       <h2 data-zh="一笔能补回七格">One stroke restores seven pixels</h2>
       <p data-zh="把雕塑想成一摞水平薄片。第 13 层原本在正面占七格。侧面一旦清空，这一层就不能放任何方块。现在给侧面补一个点，它决定了七个方块共同的深度。">Think of the sculpture as a stack of thin horizontal slices. The moon needs seven blocks across row 13. When that row is empty on the side, there can be no blocks at that height. Put one pixel back on the side and it gives all seven blocks a common depth.</p>
       <p data-zh="拖动滑块，把蓝色方块从第 12 列移到第 5 列。留意哪一幅影子始终不变。">Slide the blue pixel from column 12 to column 5. Watch which shadow stays the same.</p>
@@ -55,6 +58,7 @@
       <div id="result" role="status"><strong id="pieces"></strong><span id="reason"></span></div>
     </div>
     <section>
+      <div class="number">02 / 03</div>
       <h2 data-zh="影子丢掉了深度">A shadow forgets depth</h2>
       <p data-zh="两个方案都用了 1,549 个方块，正面的月牙完全一样。差别藏在侧面。第 12 列穿过太阳中间的空洞，新加的一排上下都挨不着。第 5 列同时碰到上下两层，整件雕塑就连起来了。">Both repairs use 1,549 blocks and give the exact same crescent from the front. The difference is visible from the side. Column 12 runs through the hole in the sun, leaving the new row stranded. At column 5 the row meets the layers above and below.</p>
       <p data-zh="还有第三种情况。试试第 3 列。新的一排只接上半边，月牙看起来仍然完整，雕塑却分成两块。">There’s a third possibility. Try column 3. The row attaches to just one half. The moon still looks complete, but the sculpture has two pieces.</p>
@@ -67,6 +71,7 @@
       </details>
     </section>
     <section class="ending">
+      <div class="number">03 / 03</div>
       <h2 data-zh="把你的画变成一道题">Make a puzzle of your own</h2>
       <p data-zh="我还把名字的两个字母 Y 和 H 放进了同一件雕塑。换上你的图案，试试能不能让朋友只补一格就解开。">I also put a Y and an H from my name in a single object. Swap in your own drawings and see if a friend can reconnect them in one move.</p>
       <div class="links"><a class="jump" id="draw" href="https://yhq777.github.io/proof-of-merge/lab/?design=monogram" data-zh="打开 Shape Lab ↗">Open Shape Lab ↗</a><a href="https://github.com/yhq777/proof-of-merge/discussions/1" data-zh="分享你的题目 ↗">Share a puzzle ↗</a></div>

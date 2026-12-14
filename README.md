@@ -1,15 +1,23 @@
 # Huaiqian Ye
 
-My [personal website](https://yhq777.github.io/) in English and [简体中文](https://yhq777.github.io/?lang=zh). A static page with no trackers, third-party fonts, build step or server-side code.
+[中文主页](https://yhq777.github.io/?lang=zh) · [English](https://yhq777.github.io/?lang=en) · [Open source contributions](https://yhq777.github.io/contributions/) · [Short films](https://yhq777.github.io/#film)
 
-The turntable uses 25 real camera views of the [Proof of Merge sculpture](https://github.com/yhq777/proof-of-merge). Only the still frame is needed for first paint. The two previews below use fictional examples from [wtproof](https://github.com/yhq777/wtproof) and the [Jianying subtitle toolkit](https://github.com/yhq777/jianying-subtitle-agent). They run entirely in the browser.
+The cover draws a trefoil from individual leaves on a space curve. Drag to rotate, use the arrow keys or press Home to reset. The [paper](https://yhq777.github.io/?style=paper), [cinema](https://yhq777.github.io/?style=cinema) and [blueprint](https://yhq777.github.io/?style=blueprint) editions share the same content. The theme is stored on your device. An explicit link takes precedence. Both English and simplified Chinese are available.
 
-[Brass Choir](https://yhq777.github.io/brass-choir/) is an editable music box with a MIDI export. [Underlight](https://yhq777.github.io/underlight/) is a night scene where a cloud of fireflies and its reflection spell two different messages. Only their still images load here.
+## Interactive work
 
-The [T3 Code example](https://yhq777.github.io/#t3) switches between two recorded configurations. Both results were checked against Git 2.50.1 and the [merged parser](https://github.com/pingdotgg/t3code/pull/54378). The page never reads the visitor’s Git config.
+- [Brass Choir](https://yhq777.github.io/brass-choir/) lets you edit a mechanical score and export MIDI. [Underlight](https://yhq777.github.io/underlight/) encodes two messages in one cloud of fireflies.
+- The [Proof of Merge](https://github.com/yhq777/proof-of-merge) turntable loads 25 actual camera views on demand. [One pixel, three pieces](https://yhq777.github.io/one-pixel/) pairs a film with a hands-on connectivity experiment.
+- The [wtproof](https://github.com/yhq777/wtproof) and [subtitle](https://github.com/yhq777/jianying-subtitle-agent) examples use fictional data. The [T3 Code example](https://yhq777.github.io/#t3) compares two recorded results from Git 2.50.1 and the [merged parser](https://github.com/pingdotgg/t3code/pull/54378). The page never reads your Git config.
 
-[One pixel, three pieces](https://yhq777.github.io/one-pixel/) is a short film and interactive note about a sculpture that can look complete while part of it floats in midair. The [Shape Lab source](https://github.com/yhq777/proof-of-merge/tree/main/lab) includes the puzzle and connectivity tests.
+## Contributions
 
-Serve this directory locally with `python3 -m http.server --bind 127.0.0.1 8000`. The interface takes its initial language from the browser. Use `?lang=en` or `?lang=zh` to link to a particular language.
+The [ledger](https://yhq777.github.io/contributions/) is a dated selection of public upstream work. Each strand links to one PR, grouped by GitHub status. Expand an entry for the original report, my approach, verification, limitations and commit links. A related issue is labeled separately from an issue I filed. A separate adoption or co-author credit does not turn a closed PR into a merge.
+
+The public snapshot in `contributions/records.js` is refreshed manually. It uses stable ids for links such as [#fonttools](https://yhq777.github.io/contributions/#fonttools). No client credentials or GitHub requests are needed. The UI derives counts from those records.
+
+## Local preview
+
+Run `python3 -m http.server --bind 127.0.0.1 8000` at the repository root. There is no build step, advertising, tracking or external font dependency. Use `?lang=en` or `?lang=zh` to override the browser language.
 
 Built with OpenAI Codex. MIT licensed.
