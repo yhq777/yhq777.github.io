@@ -1,6 +1,6 @@
 // Curated public GitHub snapshot. Source links are included for each record.
 const records = {
-  "updatedAt": "2026-12-14T09:08:57Z",
+  "updatedAt": "2026-12-14T09:17:02Z",
   "items": [
     {
       "id": "t3code",
@@ -393,7 +393,7 @@ const records = {
         }
       ],
       "merge": null,
-      "checks": "PENDING",
+      "checks": "SUCCESS",
       "reviewDecision": null,
       "mergeable": "MERGEABLE",
       "adopted": null,
@@ -438,7 +438,7 @@ const records = {
         }
       ],
       "merge": null,
-      "checks": "PENDING",
+      "checks": "SUCCESS",
       "reviewDecision": null,
       "mergeable": "MERGEABLE",
       "adopted": null,
